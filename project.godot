@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="dn"
+run/main_scene="uid://i4qfk2whma7g"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -31,3 +32,4 @@ version_control/autoload_on_startup=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.011087573, 0.011087581, 0.01108758, 1)

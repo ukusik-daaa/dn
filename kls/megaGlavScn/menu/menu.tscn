@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d3ttvt0e0invc"]
+
+[ext_resource type="Script" uid="uid://dhkamnwfjxcgf" path="res://kls/megaGlavScn/menu/menu.gd" id="1_w45y3"]
+
+[node name="menu" type="Node2D" unique_id=178061461]
+script = ExtResource("1_w45y3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=345179237]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=847331980]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=856372151]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 133.0
+grow_vertical = 2
+color = Color(0.04755766, 0.047557645, 0.047557645, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/ColorRect" unique_id=1940618408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/ColorRect/MarginContainer" unique_id=1849618285]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/ColorRect/MarginContainer/VBoxContainer" unique_id=221085343]
+layout_mode = 2
+text = "играть."
+
+[connection signal="pressed" from="CanvasLayer/Control/ColorRect/MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

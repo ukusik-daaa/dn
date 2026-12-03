@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dtplwkvj340hd"]
+
+[ext_resource type="Script" uid="uid://cut1884wdhipf" path="res://scn/igoryok/igoryok.gd" id="1_euqmt"]
+[ext_resource type="Texture2D" uid="uid://dlq1lw8gj64v" path="res://icon.svg" id="1_wdrnk"]
+[ext_resource type="Script" uid="uid://tsesyyw86b2j" path="res://scn/igoryok/sosMash/spk.gd" id="2_pt6wc"]
+[ext_resource type="Script" uid="uid://b7o3taatwhsw8" path="res://kls/sosMash/sosMash.gd" id="2_wdrnk"]
+[ext_resource type="Script" uid="uid://cj1bj5otp5w7" path="res://scn/igoryok/sosMash/beg.gd" id="3_wdrnk"]
+[ext_resource type="Script" uid="uid://dp6wnrgijnnh8" path="res://scn/igoryok/sosMash/voz.gd" id="4_euqmt"]
+[ext_resource type="Script" uid="uid://d2atw51e7l2b2" path="res://scn/igoryok/sosMash/voz_beg.gd" id="5_a2w0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv7w"]
+size = Vector2(16, 16)
+
+[node name="igoryok" type="CharacterBody2D" unique_id=1214059904]
+collision_mask = 4
+script = ExtResource("1_euqmt")
+
+[node name="razvorot" type="Node2D" parent="." unique_id=409048624]
+
+[node name="Icon" type="Sprite2D" parent="razvorot" unique_id=520630529]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("1_wdrnk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1163721304]
+shape = SubResource("RectangleShape2D_fwv7w")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="SosMash" type="Node" parent="." unique_id=1050672322 node_paths=PackedStringArray("nachSos")]
+script = ExtResource("2_wdrnk")
+nachSos = NodePath("spk")
+metadata/_custom_type_script = "uid://b7o3taatwhsw8"
+
+[node name="spk" type="Node" parent="SosMash" unique_id=947690129]
+script = ExtResource("2_pt6wc")
+metadata/_custom_type_script = "uid://cotjwu8ctlvta"
+
+[node name="beg" type="Node" parent="SosMash" unique_id=535092343]
+script = ExtResource("3_wdrnk")
+metadata/_custom_type_script = "uid://cotjwu8ctlvta"
+
+[node name="voz" type="Node" parent="SosMash" unique_id=1182151818]
+script = ExtResource("4_euqmt")
+metadata/_custom_type_script = "uid://cotjwu8ctlvta"
+
+[node name="voz_beg" type="Node" parent="SosMash" unique_id=1406536835]
+script = ExtResource("5_a2w0r")
+metadata/_custom_type_script = "uid://cotjwu8ctlvta"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=124365570]
+zoom = Vector2(2, 2)

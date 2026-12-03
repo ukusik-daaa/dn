@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i4qfk2whma7g"]
+
+[ext_resource type="Script" uid="uid://qqwwhwwn53sx" path="res://kls/megaGlavScn/megaGlavScn.gd" id="1_bencj"]
+
+[node name="megaGlavScn" type="Node2D" unique_id=1101951017]
+script = ExtResource("1_bencj")

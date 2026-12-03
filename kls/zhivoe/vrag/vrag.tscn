@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cl2olhl30qd88"]
+
+[node name="vrag" type="CharacterBody2D" unique_id=209930720 groups=["vrag", "zhivoe"]]
+
+[node name="razvorot" type="Node2D" parent="." unique_id=1459283196]
+
+[node name="shipAtk" type="Area2D" parent="razvorot" unique_id=1840412393]
+collision_layer = 0
+collision_mask = 256
+
+[connection signal="body_entered" from="razvorot/shipAtk" to="." method="_on_ship_atk_body_entered"]

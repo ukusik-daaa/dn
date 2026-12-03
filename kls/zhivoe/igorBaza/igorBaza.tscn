@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cj51225uyjnt1"]
+
+[ext_resource type="PackedScene" uid="uid://bps1u6wf7up2e" path="res://kls/zhivoe/zhivoe.tscn" id="1_c06fu"]
+[ext_resource type="Texture2D" uid="uid://dlq1lw8gj64v" path="res://icon.svg" id="2_nok8f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv7w"]
+size = Vector2(16, 16)
+
+[node name="igorBaza" unique_id=717410845 instance=ExtResource("1_c06fu")]
+z_index = 2
+collision_mask = 4
+maxHp = 5
+skor = 256.0
+
+[node name="Camera2D" type="Camera2D" parent="razvorot" parent_id_path=PackedInt32Array(2129138385) index="0" unique_id=1467647797]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
+editor_draw_drag_margin = true
+
+[node name="Icon" type="Sprite2D" parent="razvorot" parent_id_path=PackedInt32Array(2129138385) index="1" unique_id=513531917]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_nok8f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=947045841]
+shape = SubResource("RectangleShape2D_fwv7w")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[connection signal="izmenHp" from="." to="." method="_on_izmen_hp"]

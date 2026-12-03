@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bps1u6wf7up2e"]
+
+[ext_resource type="Script" uid="uid://cuwejtqxjev0y" path="res://kls/zhivoe/zhivoe.gd" id="1_b1odu"]
+
+[node name="Zhivoe" type="CharacterBody2D" unique_id=717410845 groups=["zhivoe"]]
+script = ExtResource("1_b1odu")
+
+[node name="razvorot" type="Node2D" parent="." unique_id=2129138385]
