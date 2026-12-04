@@ -14,6 +14,7 @@ size = Vector2(16, 16)
 [node name="igoryok" type="CharacterBody2D" unique_id=1214059904]
 collision_mask = 4
 script = ExtResource("1_euqmt")
+skor = 200.0
 
 [node name="razvorot" type="Node2D" parent="." unique_id=409048624]
 
@@ -48,3 +49,11 @@ metadata/_custom_type_script = "uid://cotjwu8ctlvta"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=124365570]
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
+editor_draw_drag_margin = true

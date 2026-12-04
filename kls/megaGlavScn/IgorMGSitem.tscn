@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://b6gnavfiav2bi"]
 
-[ext_resource type="TileSet" uid="uid://b881cwnawaq0v" path="res://res/tileMap/new_tile_set.tres" id="1_tayug"]
+[ext_resource type="TileSet" uid="uid://dpxone7vl45wo" path="res://res/tileMap/osnTileSet.tres" id="1_tayug"]
 [ext_resource type="Script" uid="uid://b15uqs82nk3qo" path="res://kls/megaGlavScn/zhivoeNoda.gd" id="2_tayug"]
 
 [node name="igorMgsItem" type="Node2D" unique_id=1516067308]
 
 [node name="pol" type="TileMapLayer" parent="." unique_id=555628425]
+tile_set = ExtResource("1_tayug")
 
 [node name="stjeny" type="TileMapLayer" parent="." unique_id=192725391]
 tile_set = ExtResource("1_tayug")
