@@ -1,19 +1,21 @@
 [gd_scene format=3 uid="uid://dtplwkvj340hd"]
 
-[ext_resource type="Script" uid="uid://cut1884wdhipf" path="res://scn/igoryok/igoryok.gd" id="1_euqmt"]
+[ext_resource type="Script" uid="uid://c7x8rca4dhxoq" path="res://kls/zhivoe/igorBaza/igorBaza.gd" id="1_vpvcn"]
 [ext_resource type="Texture2D" uid="uid://dlq1lw8gj64v" path="res://icon.svg" id="1_wdrnk"]
 [ext_resource type="Script" uid="uid://tsesyyw86b2j" path="res://scn/igoryok/sosMash/spk.gd" id="2_pt6wc"]
 [ext_resource type="Script" uid="uid://b7o3taatwhsw8" path="res://kls/sosMash/sosMash.gd" id="2_wdrnk"]
 [ext_resource type="Script" uid="uid://cj1bj5otp5w7" path="res://scn/igoryok/sosMash/beg.gd" id="3_wdrnk"]
 [ext_resource type="Script" uid="uid://dp6wnrgijnnh8" path="res://scn/igoryok/sosMash/voz.gd" id="4_euqmt"]
 [ext_resource type="Script" uid="uid://d2atw51e7l2b2" path="res://scn/igoryok/sosMash/voz_beg.gd" id="5_a2w0r"]
+[ext_resource type="PackedScene" uid="uid://oqirvvi0hie4" path="res://scn/igoryok/gui/pjersInventar.tscn" id="8_a2w0r"]
+[ext_resource type="Script" uid="uid://2n2b5c5wr1jy" path="res://scn/igoryok/sosMash/voz_fix.gd" id="8_vpvcn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv7w"]
 size = Vector2(16, 16)
 
 [node name="igoryok" type="CharacterBody2D" unique_id=1214059904]
 collision_mask = 4
-script = ExtResource("1_euqmt")
+script = ExtResource("1_vpvcn")
 skor = 200.0
 
 [node name="razvorot" type="Node2D" parent="." unique_id=409048624]
@@ -47,6 +49,10 @@ metadata/_custom_type_script = "uid://cotjwu8ctlvta"
 script = ExtResource("5_a2w0r")
 metadata/_custom_type_script = "uid://cotjwu8ctlvta"
 
+[node name="voz_fix" type="Node" parent="SosMash" unique_id=1086321601]
+script = ExtResource("8_vpvcn")
+metadata/_custom_type_script = "uid://cotjwu8ctlvta"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=124365570]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
@@ -57,3 +63,5 @@ drag_top_margin = 0.1
 drag_right_margin = 0.1
 drag_bottom_margin = 0.1
 editor_draw_drag_margin = true
+
+[node name="PjersInventar" parent="." unique_id=1318592181 instance=ExtResource("8_a2w0r")]

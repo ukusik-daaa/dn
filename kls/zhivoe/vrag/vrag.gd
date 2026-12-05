@@ -2,10 +2,6 @@ extends Zhivoe
 class_name Vrag
 
 
-var igoryok:Igor
-
-
-
 func _zdoh():
 	queue_free()
 

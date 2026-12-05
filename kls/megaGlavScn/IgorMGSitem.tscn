@@ -3,6 +3,94 @@
 [ext_resource type="TileSet" uid="uid://dpxone7vl45wo" path="res://res/tileMap/osnTileSet.tres" id="1_tayug"]
 [ext_resource type="Script" uid="uid://b15uqs82nk3qo" path="res://kls/megaGlavScn/zhivoeNoda.gd" id="2_tayug"]
 
+[sub_resource type="Animation" id="Animation_tayug"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pol:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stjeny:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dgmwq"]
+resource_name = "tjemnitj"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pol:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.427493, 0.42749307, 0.42749307, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stjeny:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.427493, 0.42749307, 0.42749307, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y7hwr"]
+resource_name = "tjemnitj"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pol:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.427493, 0.42749307, 0.42749307, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stjeny:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.427493, 0.42749307, 0.42749307, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dgmwq"]
+_data = {
+&"RESET": SubResource("Animation_tayug"),
+&"swjetlitj": SubResource("Animation_dgmwq"),
+&"tjemnitj": SubResource("Animation_y7hwr")
+}
+
 [node name="igorMgsItem" type="Node2D" unique_id=1516067308]
 
 [node name="pol" type="TileMapLayer" parent="." unique_id=555628425]
@@ -13,3 +101,6 @@ tile_set = ExtResource("1_tayug")
 
 [node name="zhivoeNoda" type="Node2D" parent="." unique_id=1839845531]
 script = ExtResource("2_tayug")
+
+[node name="anm" type="AnimationPlayer" parent="." unique_id=1614812218]
+libraries/ = SubResource("AnimationLibrary_dgmwq")

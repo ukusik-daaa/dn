@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://diyhd4selnl32"]
+
+[ext_resource type="PackedScene" uid="uid://cl7el3u5vvbv6" path="res://kls/pjersy/piers.tscn" id="1_5vv58"]
+[ext_resource type="Script" uid="uid://fyxi377we8b0" path="res://scn/pjersy/zloj/zloj.gd" id="2_4c1dd"]
+[ext_resource type="Texture2D" uid="uid://6tueacnleh0s" path="res://scn/pjersy/zloj/texture.png" id="2_n3ivf"]
+[ext_resource type="Script" uid="uid://wp61hypl7hfq" path="res://kls/pjersy/dialogLog.gd" id="3_4c1dd"]
+
+[sub_resource type="Resource" id="Resource_4otc6"]
+script = ExtResource("3_4c1dd")
+repliki = Array[String](["dftghdxhbehsrth", "пвтверпкурекр"])
+imjena = Array[String](["Станислав Злой", "Станислав Злой"])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
+
+[node name="zloj" unique_id=106678811 instance=ExtResource("1_5vv58")]
+script = ExtResource("2_4c1dd")
+dialogLogi = Array[ExtResource("3_4c1dd")]([SubResource("Resource_4otc6")])
+
+[node name="Texture" type="Sprite2D" parent="." index="1" unique_id=2121790385]
+position = Vector2(0, -24)
+texture = ExtResource("2_n3ivf")

@@ -19,8 +19,3 @@ func _inn_ph_p(delta):
 	igoryok.move_and_slide() 
 func _vykl():
 	pass
-
-
-func _on_oruzh_mash_oruzh_udar(_kogo: Zhivoe) -> void:
-	if sosMash.sosScha == self:
-		igoryok.velocity.y = igoryok.PRYG_VEL

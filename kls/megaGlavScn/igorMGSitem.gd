@@ -2,17 +2,13 @@ extends MGSitem
 class_name IgorMGSitem
 
 
-enum Gorizontali{
-	VN,
-	NORM,
-}
-
 @export var igoryokPos:Vector2
 
 #@onready var mysh:Mysh = $CanvasLayer/mysh
 
 @onready var stieny:TileMapLayer = $stjeny
 @onready var zhivoeNoda:ZhivoeNoda = $zhivoeNoda
+@onready var anm: AnimationPlayer = $anm
 
 var igoryok:IgorBaza
 

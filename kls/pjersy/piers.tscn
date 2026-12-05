@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://cl7el3u5vvbv6"]
 
-[node name="Piers" type="Node2D" unique_id=106678811]
+[ext_resource type="Script" uid="uid://dne0qwc00hkhv" path="res://kls/pjersy/vidZona.gd" id="1_rfw0u"]
+[ext_resource type="Script" uid="uid://bfm38cqsow25n" path="res://kls/pjersy/piers.gd" id="1_vt0ks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv7w"]
+size = Vector2(96, 48)
+
+[node name="Pjers" type="Node2D" unique_id=106678811]
+script = ExtResource("1_vt0ks")
+
+[node name="vidZona" type="Area2D" parent="." unique_id=1132475952]
+collision_layer = 0
+script = ExtResource("1_rfw0u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="vidZona" unique_id=64119619]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_fwv7w")
+debug_color = Color(0, 0.6, 0.69803923, 0)
