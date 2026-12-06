@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b6gnavfiav2bi" path="res://kls/megaGlavScn/IgorMGSitem.tscn" id="1_mbahw"]
 [ext_resource type="Script" uid="uid://usnik10q8bdp" path="res://scn/lvl/dom_0/dom_0_0.gd" id="2_h0nqe"]
 [ext_resource type="Script" uid="uid://b6v5lssi82cao" path="res://scn/dwierj/dwierj.gd" id="3_mbahw"]
+[ext_resource type="PackedScene" uid="uid://bq6ffjcffdcvn" path="res://scn/pjersy/wiertinskij/wiertinskij.tscn" id="4_ua7q6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ua7q6"]
 size = Vector2(16, 48)
@@ -30,8 +31,13 @@ debug_color = Color(0, 0.6, 0.69803923, 0)
 [node name="dwierj_1" type="Area2D" parent="." index="4" unique_id=1819308650]
 position = Vector2(288, -208)
 script = ExtResource("3_mbahw")
+lvl = "dom_0_1"
+posWyh = Vector2i(-4, -17)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dwierj_1" index="0" unique_id=943424194]
 position = Vector2(24, 24)
 shape = SubResource("RectangleShape2D_ua7q6")
 debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="Wiertinskij" parent="." index="6" unique_id=106678811 instance=ExtResource("4_ua7q6")]
+position = Vector2(-272, -192)
