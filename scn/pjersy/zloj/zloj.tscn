@@ -4,16 +4,45 @@
 [ext_resource type="Script" uid="uid://fyxi377we8b0" path="res://scn/pjersy/zloj/zloj.gd" id="2_4c1dd"]
 [ext_resource type="Texture2D" uid="uid://6tueacnleh0s" path="res://scn/pjersy/zloj/texture.png" id="2_n3ivf"]
 [ext_resource type="Script" uid="uid://wp61hypl7hfq" path="res://kls/pjersy/dialogLog.gd" id="3_4c1dd"]
+[ext_resource type="Script" uid="uid://b4n16pr4sdret" path="res://kls/pjersy/knopkiDialogLog.gd" id="4_kblmj"]
 
 [sub_resource type="Resource" id="Resource_4otc6"]
 script = ExtResource("3_4c1dd")
-repliki = Array[String](["dftghdxhbehsrth", "пвтверпкурекр"])
-imjena = Array[String](["Станислав Злой", "Станислав Злой"])
+repliki = Array[String](["Здравствуй.", "Отнеси это Вертинскому.", "Скажи ему \"Ананас ходит боком\""])
+imjena = Array[String](["Станислав Злой.", "Станислав Злой.", "Станислав Злой."])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
+
+[sub_resource type="Resource" id="Resource_4c1dd"]
+script = ExtResource("4_kblmj")
+knopkiImjena = Array[String](["Дать", "Не дать)))"])
+knopkiFunkcii = Array[String](["DL_1_datj", "DL_1_nje_datj"])
+repliki = Array[String](["Передай это мне."])
+imjena = Array[String](["Станислав Злой."])
+metadata/_custom_type_script = "uid://b4n16pr4sdret"
+
+[sub_resource type="Resource" id="Resource_kblmj"]
+script = ExtResource("3_4c1dd")
+repliki = Array[String](["Спасибо.", "Иди."])
+imjena = Array[String](["Станислав Злой.", "Станислав Злой."])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
+
+[sub_resource type="Resource" id="Resource_ar83x"]
+script = ExtResource("4_kblmj")
+knopkiImjena = Array[String](["Дать"])
+knopkiFunkcii = Array[String](["DL_3_datj"])
+repliki = Array[String](["Ахуел?"])
+imjena = Array[String](["Станислав Злой."])
+metadata/_custom_type_script = "uid://b4n16pr4sdret"
+
+[sub_resource type="Resource" id="Resource_dyii3"]
+script = ExtResource("3_4c1dd")
+repliki = Array[String](["Иди отсюда."])
+imjena = Array[String](["Станислав Злой."])
 metadata/_custom_type_script = "uid://wp61hypl7hfq"
 
 [node name="zloj" unique_id=106678811 instance=ExtResource("1_5vv58")]
 script = ExtResource("2_4c1dd")
-dialogLogi = Array[ExtResource("3_4c1dd")]([SubResource("Resource_4otc6")])
+dialogLogi = Array[ExtResource("3_4c1dd")]([SubResource("Resource_4otc6"), SubResource("Resource_4c1dd"), SubResource("Resource_kblmj"), SubResource("Resource_ar83x"), SubResource("Resource_dyii3")])
 
 [node name="Texture" type="Sprite2D" parent="." index="1" unique_id=2121790385]
 position = Vector2(0, -24)

@@ -1,12 +1,32 @@
 [gd_scene format=3 uid="uid://bq6ffjcffdcvn"]
 
-[ext_resource type="PackedScene" path="res://kls/pjersy/pjers.tscn" id="1_cd3ka"]
-[ext_resource type="Texture2D" path="res://scn/pjersy/wiertinskij/texture.png" id="2_gwgra"]
-[ext_resource type="Script" path="res://scn/pjersy/wiertinskij/wiertinskij.gd" id="2_okoiv"]
+[ext_resource type="PackedScene" uid="uid://cl7el3u5vvbv6" path="res://kls/pjersy/piers.tscn" id="1_gwgra"]
+[ext_resource type="Script" uid="uid://bse3udvqhjy7b" path="res://scn/pjersy/wiertinskij/wiertinskij.gd" id="2_620oo"]
+[ext_resource type="Texture2D" uid="uid://bql7as066bhjq" path="res://scn/pjersy/wiertinskij/texture.png" id="2_okoiv"]
+[ext_resource type="Script" uid="uid://wp61hypl7hfq" path="res://kls/pjersy/dialogLog.gd" id="3_620oo"]
 
-[node name="wiertinskij" unique_id=1221475921 instance=ExtResource("1_cd3ka")]
-script = ExtResource("2_okoiv")
+[sub_resource type="Resource" id="Resource_4c1dd"]
+script = ExtResource("3_620oo")
+repliki = Array[String](["Ты кто? Ухади."])
+imjena = Array[String](["Вертинский."])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
 
-[node name="Texture" type="Sprite2D" parent="." index="1" unique_id=348991328]
+[sub_resource type="Resource" id="Resource_kblmj"]
+script = ExtResource("3_620oo")
+repliki = Array[String](["Ананас ходит боком", "Передай это Злому."])
+imjena = Array[String](["Укусик", "Вертинский."])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
+
+[sub_resource type="Resource" id="Resource_ar83x"]
+script = ExtResource("3_620oo")
+repliki = Array[String]([" Иди и неси."])
+imjena = Array[String](["Вертинский."])
+metadata/_custom_type_script = "uid://wp61hypl7hfq"
+
+[node name="Wiertinskij" unique_id=106678811 instance=ExtResource("1_gwgra")]
+script = ExtResource("2_620oo")
+dialogLogi = Array[ExtResource("3_620oo")]([SubResource("Resource_4c1dd"), SubResource("Resource_kblmj"), SubResource("Resource_ar83x")])
+
+[node name="Texture" type="Sprite2D" parent="." index="1" unique_id=1140553331]
 position = Vector2(0, -24)
-texture = ExtResource("2_gwgra")
+texture = ExtResource("2_okoiv")
