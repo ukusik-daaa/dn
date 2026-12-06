@@ -8,7 +8,7 @@ func _inn_ph_p(_delta):
 		sosMash.smenSos("voz")
 	if Input.is_action_pressed("dvizhVN"):
 		sosMash.smenSos("beg")
-	if Input.is_action_just_pressed("pryg"):
+	if Input.is_action_pressed("pryg"):
 		sosMash.smenSos("voz", {"pryg" = "ы"})
 func _vykl():
 	pass

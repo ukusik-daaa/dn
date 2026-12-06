@@ -12,7 +12,7 @@ func _inn_ph_p(_delta):
 		dir = 1
 	if Input.is_action_pressed("dvizhL"):
 		dir = -1
-	if Input.is_action_just_pressed("pryg"):
+	if Input.is_action_pressed("pryg"):
 		sosMash.smenSos("voz_beg", {"pryg" = "ы"})
 	
 	if dir:

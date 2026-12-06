@@ -28,5 +28,5 @@ func nachat(igorScn:PackedScene):
 
 
 func perehod():
-	#igoryok.setSohranIgor(info.igorSohran)
+	igoryok.setSohranIgor(info.igorSohran)
 	igoryok.position = info.pos

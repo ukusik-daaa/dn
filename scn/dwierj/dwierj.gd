@@ -14,4 +14,7 @@ func _ready() -> void:
 func _on_JA_SAM_body_entered(_body:Node2D):
 	var pos = glavScn.stieny.map_to_local(posWyh) + to_local(glavScn.igoryok.position) + Vector2(0,-8)
 	
-	glavScn.megaGlavScn.smenMGSitem(lvl, {"pos" = pos})
+	glavScn.megaGlavScn.smenMGSitem(lvl, {
+		"pos" = pos,
+		"igorSohran" = glavScn.igoryok.getSohranIgor(),
+		})
