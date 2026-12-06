@@ -14,6 +14,8 @@ signal dialogKoncz
 @onready var imjaLabel: Label = $Control/MarginContainer/ColorRect/MarginContainer/VBoxContainer/imja
 @onready var textLabel: Label = $Control/MarginContainer/ColorRect/MarginContainer/VBoxContainer/text
 @onready var anm: AnimationPlayer = $anm
+@onready var knopkiBox: VBoxContainer = $Control/MarginContainer/ColorRect/MarginContainer/knopkiBox
+
 
 var dialogLog:DialogLog
 
@@ -22,28 +24,39 @@ var replikaScha:int = 0
 
 var skipNado = false
 
+var knopkiFunkcii:Array[Callable]
+var knopkiImjena:Array[String]
+
 
 func _ready() -> void:
-	#anm.play("vylez")
-	#await anm.animation_finished
-	#pisatj("АХАХАХАХАХАХААХАХАХАХАХАХАХАХАХААХАХАХАХА", "врун, болтун и хохотун")
+	for knopka in knopkiBox.get_children():
+		knopka.pressed.connect(_on_knopka_box_knopka_pressed)
 	pass
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("atk"):
-		print(replikaScha)
 		match sosScha:
 			Sosy.UZZE_SKAZAL:
-				if replikaScha != dialogLog.repliki.size():
-					pisatj(replikaScha)
-					await pisatjKoncz
-					replikaScha += 1
-				else:
-					konczitj()
+				if dialogLog is not KnopliDialogLog:
+					if replikaScha != dialogLog.repliki.size():
+						pisatj(replikaScha)
+						await pisatjKoncz
+						replikaScha += 1
+					else:
+						if dialogLog is not KnopliDialogLog:
+							konczitj()
 			Sosy.GOVORIT:
-				skipNado = true
+				if dialogLog is KnopliDialogLog:
+					if replikaScha != dialogLog.knopkiMjesto:
+						skipNado = true
+				else:
+					skipNado = true
 
+
+func setKnopliFI(imjena:Array[String], funkcii:Array[Callable]):
+	knopkiImjena = imjena
+	knopkiFunkcii = funkcii
 
 func naczatj(dl:DialogLog):
 	dialogLog = dl
@@ -53,6 +66,12 @@ func naczatj(dl:DialogLog):
 	pisatj(0)
 	await pisatjKoncz
 	replikaScha += 1
+
+func prodolzzitj(dl:DialogLog):
+	dialogLog = dl
+	replikaScha = 0
+	
+	pisatj(0)
 
 func konczitj():
 	sosScha = Sosy.MOLCZIT
@@ -65,7 +84,10 @@ func konczitj():
 	dialogKoncz.emit()
 
 func pisatj(nomer:int):
+	print(nomer)
+	
 	sosScha = Sosy.GOVORIT
+	
 	
 	imjaLabel.text = dialogLog.imjena[nomer]
 	textLabel.text = ""
@@ -81,5 +103,29 @@ func pisatj(nomer:int):
 			textLabel.text += s
 			await get_tree().create_timer(0.05).timeout
 	
+	if dialogLog is KnopliDialogLog:
+		if dialogLog.knopkiMjesto == nomer:
+			dobavKnopku()
+	
 	sosScha = Sosy.UZZE_SKAZAL
 	pisatjKoncz.emit()
+
+func dobavKnopku():
+	print("346657")
+	for i in knopkiImjena.size():
+		var knopka:Button = knopkiBox.get_child(i)
+		
+		knopka.visible = true
+		knopka.text = knopkiImjena[i]
+		knopka.pressed.connect(knopkiFunkcii[i])
+
+func ubratjKnopki():
+	for i in knopkiFunkcii.size():
+		var knopka:Button = knopkiBox.get_child(i)
+		
+		knopka.visible = false
+		knopka.text = ""
+		knopka.pressed.disconnect(knopkiFunkcii[i])
+
+func _on_knopka_box_knopka_pressed():
+	ubratjKnopki()

@@ -85,7 +85,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 18.0
 offset_right = 0.0014648438
-offset_bottom = 297.9994
+offset_bottom = 297.99927
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 16
@@ -106,7 +106,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 0
+theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/ColorRect/MarginContainer" unique_id=1104688294]
@@ -117,8 +117,44 @@ theme_override_constants/separation = 4
 layout_mode = 2
 
 [node name="text" type="Label" parent="Control/MarginContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=215980892]
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
 label_settings = SubResource("LabelSettings_4otc6")
+autowrap_mode = 2
+
+[node name="knopkiBox" type="VBoxContainer" parent="Control/MarginContainer/ColorRect/MarginContainer" unique_id=476228689]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Button_0" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=1676997042]
+visible = false
+layout_mode = 2
+text = "кнопка 0"
+
+[node name="Button_1" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=673708544]
+visible = false
+layout_mode = 2
+text = "кнопка 1"
+
+[node name="Button_2" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=2023769622]
+visible = false
+layout_mode = 2
+text = "кнопка 2"
+
+[node name="Button_3" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=1787446373]
+visible = false
+layout_mode = 2
+text = "кнопка 2"
+
+[node name="Button_4" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=1355554835]
+visible = false
+layout_mode = 2
+text = "кнопка 2"
+
+[node name="Button_5" type="Button" parent="Control/MarginContainer/ColorRect/MarginContainer/knopkiBox" unique_id=473233817]
+visible = false
+layout_mode = 2
+text = "кнопка 2"
 
 [node name="anm" type="AnimationPlayer" parent="." unique_id=1326904724]
 libraries/ = SubResource("AnimationLibrary_nknss")
